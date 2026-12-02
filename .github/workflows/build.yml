@@ -1,0 +1,86 @@
+name: build
+
+# - Every push / pull request: build WifiAnalyzer.exe and upload it as an (unsigned) artifact.
+# - Release: run this workflow manually on the main branch ("Run workflow") and enter a version
+#   such as 1.0.0. The exe is built with that version, signed via SignPath (once enabled),
+#   and published as GitHub release v<version>.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.0.0). Leave empty for a test build without release."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set version from input
+        if: inputs.version != ''
+        shell: pwsh
+        run: |
+          $v = '${{ inputs.version }}'
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.2.3" }
+          $f = 'windows/src/AssemblyInfo.cs'
+          $c = Get-Content $f -Raw
+          $c = $c -replace 'Version\("\d+\.\d+\.\d+\.\d+"\)', ('Version("' + $v + '.0")')
+          $c = $c -replace 'InformationalVersion\("[^"]*"\)', ('InformationalVersion("' + $v + '")')
+          Set-Content $f $c -NoNewline -Encoding UTF8
+
+      - name: Generate MAC vendor table from the IEEE registry
+        shell: pwsh
+        run: ./tools/update-oui.ps1
+
+      - name: Build WifiAnalyzer.exe (.NET Framework 4.8 csc)
+        shell: cmd
+        run: windows\build.bat
+
+      - name: Upload unsigned build
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: WifiAnalyzer-windows-unsigned
+          path: windows/WifiAnalyzer.exe
+
+      # Code signing via SignPath Foundation (https://signpath.org).
+      # Turned on after approval by setting these in GitHub
+      #   (Settings > Secrets and variables > Actions):
+      #   secret   SIGNPATH_API_TOKEN
+      #   variable SIGNPATH_ORGANIZATION_ID
+      #   variable SIGNPATH_ENABLED = true
+      # project-slug / signing-policy-slug must match the names in your SignPath project.
+      - name: Submit signing request to SignPath
+        if: inputs.version != '' && vars.SIGNPATH_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: wifi-analyzer
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+          parameters: |
+            version: "${{ inputs.version }}"
+
+      - name: Publish GitHub release
+        if: inputs.version != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: Wi-Fi Analyzer ${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          files: ${{ vars.SIGNPATH_ENABLED == 'true' && 'signed/WifiAnalyzer.exe' || 'windows/WifiAnalyzer.exe' }}
+          generate_release_notes: true

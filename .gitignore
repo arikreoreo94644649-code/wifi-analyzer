@@ -1,0 +1,24 @@
+# Build outputs
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+windows/WifiAnalyzer.exe
+windows/*.pdb
+
+# Machine-specific
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Generated from the IEEE registry by tools/update-oui.ps1
+windows/src/oui.txt
+app/src/main/assets/oui.txt
+
+# Signing material (never commit)
+*.jks
+*.keystore
+*.pfx
+keystore.properties
