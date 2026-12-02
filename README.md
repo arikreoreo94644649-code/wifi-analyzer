@@ -1,4 +1,4 @@
-# Wi-Fi Analyzer
+# Yukue Wi-Fi Analyzer
 
 An open-source Wi-Fi analyzer for Windows and Android.
 It shows the wireless networks around you, how they overlap on each channel, and which channel is least crowded.

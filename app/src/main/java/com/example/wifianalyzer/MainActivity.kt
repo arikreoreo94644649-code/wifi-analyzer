@@ -158,7 +158,7 @@ fun AppRoot(scanner: WifiScanner) {
             TopAppBar(
                 title = {
                     Column {
-                        Text("Wi-Fi アナライザー", fontWeight = FontWeight.SemiBold)
+                        Text("Yukue Wi-Fi", fontWeight = FontWeight.SemiBold)
                         Text(
                             status,
                             style = MaterialTheme.typography.labelMedium,

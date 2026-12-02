@@ -177,7 +177,7 @@ namespace WifiAnalyzer
 
         public MainForm()
         {
-            Text = "Wi-Fi Analyzer";
+            Text = "Yukue Wi-Fi Analyzer";
             Font = Theme.Ui(9.5f);
             using (var g = CreateGraphics()) S = g.DpiX / 96f;
             var wa = Screen.PrimaryScreen.WorkingArea;

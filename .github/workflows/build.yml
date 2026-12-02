@@ -80,7 +80,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ inputs.version }}
-          name: Wi-Fi Analyzer ${{ inputs.version }}
+          name: Yukue Wi-Fi Analyzer ${{ inputs.version }}
           target_commitish: ${{ github.sha }}
           files: ${{ vars.SIGNPATH_ENABLED == 'true' && 'signed/WifiAnalyzer.exe' || 'windows/WifiAnalyzer.exe' }}
           generate_release_notes: true

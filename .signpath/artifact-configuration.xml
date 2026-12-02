@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SignPath artifact configuration for Wi-Fi Analyzer.
+  SignPath artifact configuration for Yukue Wi-Fi Analyzer.
   Paste this into: SignPath > Project "wifi-analyzer" > Artifact configurations.
   GitHub uploads the exe as a zip, so the root element is <zip-file>.
   The product name and version are enforced as required by SignPath Foundation.
@@ -10,7 +10,7 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="WifiAnalyzer.exe" product-name="Wi-Fi Analyzer" product-version="${version}" file-version="${version}.0">
+    <pe-file path="WifiAnalyzer.exe" product-name="Yukue Wi-Fi Analyzer" product-version="${version}" file-version="${version}.0">
       <authenticode-sign />
     </pe-file>
   </zip-file>

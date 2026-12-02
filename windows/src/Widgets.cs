@@ -178,7 +178,7 @@ namespace WifiAnalyzer
             using (var lg = new LinearGradientBrush(logo, Theme.Accent, Theme.Accent2, 45f))
             using (var p = Theme.Round(logo, 12 * s)) g.FillPath(lg, p);
             Theme.Str(g, Theme.IcoWifi, Theme.Icon(16f), Theme.OnAccent, logo, StringAlignment.Center, StringAlignment.Center);
-            Theme.Str(g, "Wi-Fi", Theme.NumBold(15f), Theme.Text, new RectangleF(72 * s, 24 * s, Width - 76 * s, 26 * s));
+            Theme.Str(g, "Yukue Wi-Fi", Theme.NumBold(14f), Theme.Text, new RectangleF(72 * s, 24 * s, Width - 76 * s, 26 * s));
             Theme.Str(g, "ANALYZER", Theme.Num(8.5f), Theme.Accent, new RectangleF(73 * s, 48 * s, Width - 76 * s, 18 * s));
 
             for (int i = 0; i < Labels.Length; i++)
